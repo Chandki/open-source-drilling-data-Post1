@@ -143,8 +143,7 @@ blob_path = &quot;Well_logs/15_9-F-1B/LWD_log.las&quot;
 with open(&quot;volve_lwd.las&quot;, &quot;wb&quot;) as f:
     f.write(container.download_blob(blob_path).readall())</code></pre>
 <p><strong>2. OSDC (GitHub Physics Models &amp; Schemas):</strong> Because OSDC publishes C#/.NET Core microservices (<code>WellBoreArchitecture</code>, <code>YPLCalibrationFromRheometer</code>), OpenAPI JSON schemas, and MATLAB dynamics simulators (<code>Aarsnes-and-Shor-Torsional-Model</code>) rather than raw field CSV dumps, clone the repository directly:</p>
-<pre><code class="language-bash">git clone https://github.com/Open-Source-Drilling-Community/\
-Aarsnes-and-Shor-Torsional-Model.git</code></pre>
+<pre><code class="language-bash">git clone https://github.com/Open-Source-Drilling-Community/WellBore.git</code></pre>
 <p><strong>3. Utah FORGE (OpenEI GDR REST API + Anonymous AWS S3):</strong> Search submissions via the OpenEI CKAN API or browse and download raw files anonymously from AWS S3 (<code>gdr-data-lake</code>) without an AWS account:</p>
 <pre><code class="language-python"># pip install requests boto3
 import boto3, requests
@@ -276,7 +275,9 @@ def parse_witsml(path: Path) -&gt; pd.DataFrame:
 <h3>How to Read This Log</h3>
 <ul><li><strong>Density–Neutron (<code>RHOB</code>/<code>TNPH</code>) Crossover Shading (Track 3):</strong> Pairing bulk density (<code>RHOB</code>, <code>1.95 → 2.95 g/cc</code>) with reversed thermal neutron porosity (<code>TNPH</code>, <code>0.45 → -0.15 v/v</code> on the <strong>Limestone <code>2.71 g/cc</code> matrix scale</strong>) aligns zero-porosity limestone at ~<code>75%</code> track width; in the porous <strong>Hugin</strong> sandstone (<code>3,065–3,260 m</code>), light oil lowers <code>RHOB</code> (<code>~2.20 g/cc</code>) and hydrogen index (<code>TNPH ~ 0.165 v/v</code>), pulling <code>RHOB</code> left of <code>TNPH</code> to form the bright <strong>yellow crossover</strong>—whereas clay-bound water in overlying shales (<code>2,820–3,065 m</code>) drives <code>TNPH</code> left of <code>RHOB</code> into wide <strong>green shale separation</strong>, and <code>PEF</code> (<code>Track 4</code>) cleanly separates quartz sand (<code>~1.8 b/e</code>), the <code>3,175 m</code> calcite stringer (<code>~4.6 b/e</code>), and the <code>3,395 m</code> coal seam (<code>~0.9 b/e</code>).</li><li><strong>Borehole Washout QC via <code>DRHO</code> (<code>2,922 m</code>):</strong> The density correction curve (<code>DRHO</code>, dotted <code>±0.10 g/cc</code> thresholds in Track 4) tracks pad-contact compensation; spiking to <strong><code>+0.16 g/cc</code></strong> at <strong><code>2,922 m</code> (<code>Washout QC Flag</code>)</strong> warns that the local <code>RHOB</code> drop in the Heather shale is a rugose borehole washout artifact rather than real porosity, whereas flat <code>DRHO</code> (<code>~+0.02 g/cc</code>) across the <code>3,395 m</code> coal confirms genuine low rock density.</li><li><strong>Caprock-to-Reservoir Transition (<code>2,985 m</code> → <code>3,065 m</code>):</strong> Gamma Ray jumps sharply (<code>~140–177 GAPI</code>) across the organic-rich <strong><code>Draupne Hot Shale</code> (<code>2,985 m</code>)</strong> top seal before dropping abruptly (<code>~26 GAPI</code>) as Deep Resistivity (<code>RT</code>) surges from <code>&lt; 10</code> to <code>40–162 ohm.m</code> entering the <strong><code>Top Hugin Reservoir</code> (<code>3,065 m</code>)</strong>—holding high hydrocarbon resistivity until the <code>3,260 m</code> Oil-Water Contact (<code>OWC</code>).</li></ul>
 <p>The concise Python function below reproduces the core 4-track layout and Limestone-scale crossover logic in under 40 lines:</p>
-<pre><code class="language-python">def plot_lwd_core(las_path: Path) -&gt; plt.Figure:
+<pre><code class="language-python">import matplotlib.pyplot as plt
+
+def plot_lwd_core(las_path: Path) -&gt; plt.Figure:
     las = parse_las(las_path)
     d, gr, rt = las[&quot;DEPT&quot;], las[&quot;GR&quot;], las[&quot;RT&quot;]
     rhob, tnph, pef, drho = las[&quot;RHOB&quot;], las[&quot;TNPH&quot;], las[&quot;PEF&quot;], las[&quot;DRHO&quot;]
@@ -324,7 +325,8 @@ def parse_witsml(path: Path) -&gt; pd.DataFrame:
 <figure><img src="../diagrams/fig4_well_trajectory_3d_2d.png" alt="3D Wellpath, 2D Vertical Section and Plan View"><figcaption>3D Wellpath, 2D Vertical Section and Plan View <em>(Drag &amp; drop <code>diagrams/fig4_well_trajectory_3d_2d.png</code> here in Medium)</em></figcaption></figure>
 <p>Viewing all three projections together shows how the borehole steps out <strong><code>776 m</code> East and <code>1,926 m</code> South</strong> (<code>~2,076 m</code> total horizontal departure at <code>2,378 m</code> TVD), piercing the Draupne seal and landing cleanly through the Hugin oil and water legs.</p>
 <p>The core plotting logic below renders the color-mapped 3D trajectory alongside the 2D vertical section in 20 lines:</p>
-<pre><code class="language-python">from mpl_toolkits.mplot3d.art3d import Line3DCollection
+<pre><code class="language-python">import matplotlib.pyplot as plt
+from mpl_toolkits.mplot3d.art3d import Line3DCollection
 
 def plot_trajectory_core(xml_path: Path) -&gt; plt.Figure:
     t = parse_witsml(xml_path)
@@ -370,7 +372,8 @@ def plot_trajectory_core(xml_path: Path) -&gt; plt.Figure:
     └── make_sample_data.py</code></pre>
 <p>Clone the repository and run the entire pipeline from the root directory:</p>
 <pre><code class="language-bash">git clone https://github.com/Chandki/open-source-drilling-data-Post1.git
-cd open-source-drilling-data-Post1 &amp;&amp; pip install -r requirements.txt
+cd open-source-drilling-data-Post1
+pip install -r requirements.txt
 python src/generate_post1_assets.py</code></pre>
 <p>The script verifies monotonic depths, physical curve ranges, and null conversion before writing all five 300-DPI PNGs to <code>diagrams/</code>.</p>
 <hr>

@@ -54,8 +54,7 @@ with open("volve_lwd.las", "wb") as f:
 **2. OSDC (GitHub Physics Models & Schemas):** Because OSDC publishes C#/.NET Core microservices (`WellBoreArchitecture`, `YPLCalibrationFromRheometer`), OpenAPI JSON schemas, and MATLAB dynamics simulators (`Aarsnes-and-Shor-Torsional-Model`) rather than raw field CSV dumps, clone the repository directly:
 
 ```bash
-git clone https://github.com/Open-Source-Drilling-Community/\
-Aarsnes-and-Shor-Torsional-Model.git
+git clone https://github.com/Open-Source-Drilling-Community/WellBore.git
 ```
 
 **3. Utah FORGE (OpenEI GDR REST API + Anonymous AWS S3):** Search submissions via the OpenEI CKAN API or browse and download raw files anonymously from AWS S3 (`gdr-data-lake`) without an AWS account:
@@ -255,6 +254,8 @@ Plotting all seven LWD curves across four aligned tracks reveals the entire stra
 The concise Python function below reproduces the core 4-track layout and Limestone-scale crossover logic in under 40 lines:
 
 ```python
+import matplotlib.pyplot as plt
+
 def plot_lwd_core(las_path: Path) -> plt.Figure:
     las = parse_las(las_path)
     d, gr, rt = las["DEPT"], las["GR"], las["RT"]
@@ -317,6 +318,7 @@ Viewing all three projections together shows how the borehole steps out **`776 m
 The core plotting logic below renders the color-mapped 3D trajectory alongside the 2D vertical section in 20 lines:
 
 ```python
+import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d.art3d import Line3DCollection
 
 def plot_trajectory_core(xml_path: Path) -> plt.Figure:
@@ -376,7 +378,8 @@ Clone the repository and run the entire pipeline from the root directory:
 
 ```bash
 git clone https://github.com/Chandki/open-source-drilling-data-Post1.git
-cd open-source-drilling-data-Post1 && pip install -r requirements.txt
+cd open-source-drilling-data-Post1
+pip install -r requirements.txt
 python src/generate_post1_assets.py
 ```
 
