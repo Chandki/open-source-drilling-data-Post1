@@ -1,0 +1,1175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<trajectorys xmlns="http://www.witsml.org/schemas/1series" version="1.4.1.1">
+  <trajectory uidWell="W-15-9-F-SYN1" uidWellbore="WB-15-9-F-SYN1" uid="TRAJ-1">
+    <nameWell>15/9-F-SYN1</nameWell>
+    <nameWellbore>15/9-F-SYN1</nameWellbore>
+    <name>Synthetic Directional Survey</name>
+    <dTimTrajStart>2026-01-01T00:00:00.000Z</dTimTrajStart>
+    <mdMn uom="m">0.00</mdMn>
+    <mdMx uom="m">3450.00</mdMx>
+    <serviceCompany>Synthetic</serviceCompany>
+    <magDeclUsed uom="dega">0.0</magDeclUsed>
+    <gridCorUsed uom="dega">0.0</gridCorUsed>
+    <aziRef>true north</aziRef>
+      <trajectoryStation uid="sta-0000">
+        <typeTrajStation>tie in point</typeTrajStation>
+        <md uom="m">0.00</md>
+        <tvd uom="m">0.00</tvd>
+        <incl uom="dega">0.000</incl>
+        <azi uom="dega">132.000</azi>
+        <dispNs uom="m">0.00</dispNs>
+        <dispEw uom="m">0.00</dispEw>
+        <dls uom="dega/30m">0.000</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0001">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">30.00</md>
+        <tvd uom="m">30.00</tvd>
+        <incl uom="dega">0.323</incl>
+        <azi uom="dega">132.225</azi>
+        <dispNs uom="m">-0.06</dispNs>
+        <dispEw uom="m">0.06</dispEw>
+        <dls uom="dega/30m">0.323</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0002">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">60.00</md>
+        <tvd uom="m">60.00</tvd>
+        <incl uom="dega">0.199</incl>
+        <azi uom="dega">132.339</azi>
+        <dispNs uom="m">-0.15</dispNs>
+        <dispEw uom="m">0.16</dispEw>
+        <dls uom="dega/30m">0.125</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0003">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">90.00</md>
+        <tvd uom="m">90.00</tvd>
+        <incl uom="dega">0.450</incl>
+        <azi uom="dega">132.900</azi>
+        <dispNs uom="m">-0.26</dispNs>
+        <dispEw uom="m">0.29</dispEw>
+        <dls uom="dega/30m">0.252</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0004">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">120.00</md>
+        <tvd uom="m">120.00</tvd>
+        <incl uom="dega">0.510</incl>
+        <azi uom="dega">132.607</azi>
+        <dispNs uom="m">-0.43</dispNs>
+        <dispEw uom="m">0.47</dispEw>
+        <dls uom="dega/30m">0.060</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0005">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">150.00</md>
+        <tvd uom="m">150.00</tvd>
+        <incl uom="dega">0.199</incl>
+        <azi uom="dega">132.577</azi>
+        <dispNs uom="m">-0.56</dispNs>
+        <dispEw uom="m">0.61</dispEw>
+        <dls uom="dega/30m">0.310</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0006">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">180.00</md>
+        <tvd uom="m">180.00</tvd>
+        <incl uom="dega">0.314</incl>
+        <azi uom="dega">133.045</azi>
+        <dispNs uom="m">-0.65</dispNs>
+        <dispEw uom="m">0.71</dispEw>
+        <dls uom="dega/30m">0.115</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0007">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">210.00</md>
+        <tvd uom="m">210.00</tvd>
+        <incl uom="dega">0.522</incl>
+        <azi uom="dega">133.222</azi>
+        <dispNs uom="m">-0.80</dispNs>
+        <dispEw uom="m">0.87</dispEw>
+        <dls uom="dega/30m">0.208</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0008">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">240.00</md>
+        <tvd uom="m">240.00</tvd>
+        <incl uom="dega">0.505</incl>
+        <azi uom="dega">133.673</azi>
+        <dispNs uom="m">-0.99</dispNs>
+        <dispEw uom="m">1.06</dispEw>
+        <dls uom="dega/30m">0.017</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0009">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">270.00</md>
+        <tvd uom="m">269.99</tvd>
+        <incl uom="dega">0.578</incl>
+        <azi uom="dega">133.709</azi>
+        <dispNs uom="m">-1.18</dispNs>
+        <dispEw uom="m">1.27</dispEw>
+        <dls uom="dega/30m">0.073</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0010">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">300.00</md>
+        <tvd uom="m">299.99</tvd>
+        <incl uom="dega">0.514</incl>
+        <azi uom="dega">133.756</azi>
+        <dispNs uom="m">-1.38</dispNs>
+        <dispEw uom="m">1.47</dispEw>
+        <dls uom="dega/30m">0.064</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0011">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">330.00</md>
+        <tvd uom="m">329.99</tvd>
+        <incl uom="dega">0.759</incl>
+        <azi uom="dega">134.199</azi>
+        <dispNs uom="m">-1.61</dispNs>
+        <dispEw uom="m">1.71</dispEw>
+        <dls uom="dega/30m">0.245</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0012">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">360.00</md>
+        <tvd uom="m">359.99</tvd>
+        <incl uom="dega">0.783</incl>
+        <azi uom="dega">133.703</azi>
+        <dispNs uom="m">-1.89</dispNs>
+        <dispEw uom="m">2.00</dispEw>
+        <dls uom="dega/30m">0.025</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0013">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">390.00</md>
+        <tvd uom="m">389.99</tvd>
+        <incl uom="dega">0.735</incl>
+        <azi uom="dega">134.007</azi>
+        <dispNs uom="m">-2.17</dispNs>
+        <dispEw uom="m">2.29</dispEw>
+        <dls uom="dega/30m">0.049</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0014">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">420.00</md>
+        <tvd uom="m">419.98</tvd>
+        <incl uom="dega">0.899</incl>
+        <azi uom="dega">134.102</azi>
+        <dispNs uom="m">-2.46</dispNs>
+        <dispEw uom="m">2.60</dispEw>
+        <dls uom="dega/30m">0.164</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0015">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">450.00</md>
+        <tvd uom="m">449.98</tvd>
+        <incl uom="dega">0.856</incl>
+        <azi uom="dega">134.403</azi>
+        <dispNs uom="m">-2.78</dispNs>
+        <dispEw uom="m">2.93</dispEw>
+        <dls uom="dega/30m">0.043</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0016">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">480.00</md>
+        <tvd uom="m">479.98</tvd>
+        <incl uom="dega">0.805</incl>
+        <azi uom="dega">134.693</azi>
+        <dispNs uom="m">-3.09</dispNs>
+        <dispEw uom="m">3.24</dispEw>
+        <dls uom="dega/30m">0.051</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0017">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">510.00</md>
+        <tvd uom="m">509.97</tvd>
+        <incl uom="dega">1.270</incl>
+        <azi uom="dega">135.734</azi>
+        <dispNs uom="m">-3.48</dispNs>
+        <dispEw uom="m">3.62</dispEw>
+        <dls uom="dega/30m">0.465</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0018">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">540.00</md>
+        <tvd uom="m">539.96</tvd>
+        <incl uom="dega">1.626</incl>
+        <azi uom="dega">136.057</azi>
+        <dispNs uom="m">-4.02</dispNs>
+        <dispEw uom="m">4.15</dispEw>
+        <dls uom="dega/30m">0.356</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0019">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">570.00</md>
+        <tvd uom="m">569.94</tvd>
+        <incl uom="dega">2.549</incl>
+        <azi uom="dega">136.282</azi>
+        <dispNs uom="m">-4.81</dispNs>
+        <dispEw uom="m">4.90</dispEw>
+        <dls uom="dega/30m">0.923</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0020">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">600.00</md>
+        <tvd uom="m">599.90</tvd>
+        <incl uom="dega">3.316</incl>
+        <azi uom="dega">136.934</azi>
+        <dispNs uom="m">-5.93</dispNs>
+        <dispEw uom="m">5.96</dispEw>
+        <dls uom="dega/30m">0.768</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0021">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">630.00</md>
+        <tvd uom="m">629.83</tvd>
+        <incl uom="dega">4.344</incl>
+        <azi uom="dega">137.803</azi>
+        <dispNs uom="m">-7.40</dispNs>
+        <dispEw uom="m">7.31</dispEw>
+        <dls uom="dega/30m">1.029</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0022">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">660.00</md>
+        <tvd uom="m">659.72</tvd>
+        <incl uom="dega">5.482</incl>
+        <azi uom="dega">138.472</azi>
+        <dispNs uom="m">-9.32</dispNs>
+        <dispEw uom="m">9.03</dispEw>
+        <dls uom="dega/30m">1.140</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0023">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">690.00</md>
+        <tvd uom="m">689.54</tvd>
+        <incl uom="dega">7.052</incl>
+        <azi uom="dega">139.299</azi>
+        <dispNs uom="m">-11.78</dispNs>
+        <dispEw uom="m">11.18</dispEw>
+        <dls uom="dega/30m">1.572</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0024">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">720.00</md>
+        <tvd uom="m">719.27</tvd>
+        <incl uom="dega">8.359</incl>
+        <azi uom="dega">140.066</azi>
+        <dispNs uom="m">-14.85</dispNs>
+        <dispEw uom="m">13.78</dispEw>
+        <dls uom="dega/30m">1.312</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0025">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">750.00</md>
+        <tvd uom="m">748.89</tvd>
+        <incl uom="dega">9.920</incl>
+        <azi uom="dega">139.979</azi>
+        <dispNs uom="m">-18.50</dispNs>
+        <dispEw uom="m">16.84</dispEw>
+        <dls uom="dega/30m">1.561</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0026">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">780.00</md>
+        <tvd uom="m">778.36</tvd>
+        <incl uom="dega">11.634</incl>
+        <azi uom="dega">140.165</azi>
+        <dispNs uom="m">-22.81</dispNs>
+        <dispEw uom="m">20.44</dispEw>
+        <dls uom="dega/30m">1.714</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0027">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">810.00</md>
+        <tvd uom="m">807.64</tvd>
+        <incl uom="dega">13.543</incl>
+        <azi uom="dega">140.417</azi>
+        <dispNs uom="m">-27.84</dispNs>
+        <dispEw uom="m">24.62</dispEw>
+        <dls uom="dega/30m">1.910</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0028">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">840.00</md>
+        <tvd uom="m">836.68</tvd>
+        <incl uom="dega">15.414</incl>
+        <azi uom="dega">141.554</azi>
+        <dispNs uom="m">-33.67</dispNs>
+        <dispEw uom="m">29.33</dispEw>
+        <dls uom="dega/30m">1.893</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0029">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">870.00</md>
+        <tvd uom="m">865.46</tvd>
+        <incl uom="dega">17.388</incl>
+        <azi uom="dega">141.822</azi>
+        <dispNs uom="m">-40.31</dispNs>
+        <dispEw uom="m">34.58</dispEw>
+        <dls uom="dega/30m">1.975</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0030">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">900.00</md>
+        <tvd uom="m">893.92</tvd>
+        <incl uom="dega">19.425</incl>
+        <azi uom="dega">142.459</azi>
+        <dispNs uom="m">-47.79</dispNs>
+        <dispEw uom="m">40.39</dispEw>
+        <dls uom="dega/30m">2.046</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0031">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">930.00</md>
+        <tvd uom="m">922.01</tvd>
+        <incl uom="dega">21.719</incl>
+        <azi uom="dega">142.947</azi>
+        <dispNs uom="m">-56.18</dispNs>
+        <dispEw uom="m">46.78</dispEw>
+        <dls uom="dega/30m">2.301</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0032">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">960.00</md>
+        <tvd uom="m">949.70</tvd>
+        <incl uom="dega">23.547</incl>
+        <azi uom="dega">143.602</azi>
+        <dispNs uom="m">-65.43</dispNs>
+        <dispEw uom="m">53.68</dispEw>
+        <dls uom="dega/30m">1.845</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0033">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">990.00</md>
+        <tvd uom="m">976.97</tvd>
+        <incl uom="dega">25.701</incl>
+        <azi uom="dega">144.441</azi>
+        <dispNs uom="m">-75.55</dispNs>
+        <dispEw uom="m">61.02</dispEw>
+        <dls uom="dega/30m">2.182</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0034">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">1020.00</md>
+        <tvd uom="m">1003.75</tvd>
+        <incl uom="dega">27.853</incl>
+        <azi uom="dega">144.752</azi>
+        <dispNs uom="m">-86.57</dispNs>
+        <dispEw uom="m">68.85</dispEw>
+        <dls uom="dega/30m">2.157</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0035">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">1050.00</md>
+        <tvd uom="m">1029.98</tvd>
+        <incl uom="dega">30.224</incl>
+        <azi uom="dega">145.210</azi>
+        <dispNs uom="m">-98.49</dispNs>
+        <dispEw uom="m">77.20</dispEw>
+        <dls uom="dega/30m">2.381</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0036">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">1080.00</md>
+        <tvd uom="m">1055.59</tvd>
+        <incl uom="dega">32.485</incl>
+        <azi uom="dega">145.529</azi>
+        <dispNs uom="m">-111.34</dispNs>
+        <dispEw uom="m">86.07</dispEw>
+        <dls uom="dega/30m">2.267</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0037">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">1110.00</md>
+        <tvd uom="m">1080.61</tvd>
+        <incl uom="dega">34.524</incl>
+        <azi uom="dega">145.906</azi>
+        <dispNs uom="m">-125.02</dispNs>
+        <dispEw uom="m">95.40</dispEw>
+        <dls uom="dega/30m">2.050</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0038">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">1140.00</md>
+        <tvd uom="m">1105.01</tvd>
+        <incl uom="dega">36.603</incl>
+        <azi uom="dega">146.741</azi>
+        <dispNs uom="m">-139.54</dispNs>
+        <dispEw uom="m">105.07</dispEw>
+        <dls uom="dega/30m">2.135</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0039">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">1170.00</md>
+        <tvd uom="m">1128.76</tvd>
+        <incl uom="dega">38.739</incl>
+        <azi uom="dega">147.387</azi>
+        <dispNs uom="m">-154.93</dispNs>
+        <dispEw uom="m">115.04</dispEw>
+        <dls uom="dega/30m">2.171</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0040">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">1200.00</md>
+        <tvd uom="m">1151.78</tvd>
+        <incl uom="dega">41.005</incl>
+        <azi uom="dega">148.379</azi>
+        <dispNs uom="m">-171.22</dispNs>
+        <dispEw uom="m">125.26</dispEw>
+        <dls uom="dega/30m">2.354</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0041">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">1230.00</md>
+        <tvd uom="m">1174.06</tvd>
+        <incl uom="dega">43.050</incl>
+        <azi uom="dega">148.508</azi>
+        <dispNs uom="m">-188.33</dispNs>
+        <dispEw uom="m">135.77</dispEw>
+        <dls uom="dega/30m">2.047</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0042">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">1260.00</md>
+        <tvd uom="m">1195.63</tvd>
+        <incl uom="dega">44.995</incl>
+        <azi uom="dega">149.258</azi>
+        <dispNs uom="m">-206.18</dispNs>
+        <dispEw uom="m">146.54</dispEw>
+        <dls uom="dega/30m">2.013</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0043">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">1290.00</md>
+        <tvd uom="m">1216.52</tvd>
+        <incl uom="dega">46.741</incl>
+        <azi uom="dega">149.425</azi>
+        <dispNs uom="m">-224.70</dispNs>
+        <dispEw uom="m">157.52</dispEw>
+        <dls uom="dega/30m">1.750</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0044">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">1320.00</md>
+        <tvd uom="m">1236.71</tvd>
+        <incl uom="dega">48.652</incl>
+        <azi uom="dega">149.791</azi>
+        <dispNs uom="m">-243.84</dispNs>
+        <dispEw uom="m">168.74</dispEw>
+        <dls uom="dega/30m">1.930</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0045">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">1350.00</md>
+        <tvd uom="m">1256.20</tvd>
+        <incl uom="dega">50.342</incl>
+        <azi uom="dega">150.384</azi>
+        <dispNs uom="m">-263.61</dispNs>
+        <dispEw uom="m">180.11</dispEw>
+        <dls uom="dega/30m">1.749</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0046">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">1380.00</md>
+        <tvd uom="m">1275.02</tvd>
+        <incl uom="dega">51.948</incl>
+        <azi uom="dega">150.981</azi>
+        <dispNs uom="m">-283.98</dispNs>
+        <dispEw uom="m">191.55</dispEw>
+        <dls uom="dega/30m">1.672</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0047">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">1410.00</md>
+        <tvd uom="m">1293.19</tvd>
+        <incl uom="dega">53.500</incl>
+        <azi uom="dega">152.232</azi>
+        <dispNs uom="m">-304.98</dispNs>
+        <dispEw uom="m">202.90</dispEw>
+        <dls uom="dega/30m">1.843</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0048">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">1440.00</md>
+        <tvd uom="m">1310.76</tvd>
+        <incl uom="dega">54.763</incl>
+        <azi uom="dega">152.032</azi>
+        <dispNs uom="m">-326.48</dispNs>
+        <dispEw uom="m">214.26</dispEw>
+        <dls uom="dega/30m">1.274</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0049">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">1470.00</md>
+        <tvd uom="m">1327.80</tvd>
+        <incl uom="dega">56.015</incl>
+        <azi uom="dega">152.985</azi>
+        <dispNs uom="m">-348.38</dispNs>
+        <dispEw uom="m">225.66</dispEw>
+        <dls uom="dega/30m">1.478</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0050">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">1500.00</md>
+        <tvd uom="m">1344.36</tvd>
+        <incl uom="dega">56.986</incl>
+        <azi uom="dega">153.087</azi>
+        <dispNs uom="m">-370.67</dispNs>
+        <dispEw uom="m">237.00</dispEw>
+        <dls uom="dega/30m">0.974</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0051">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">1530.00</md>
+        <tvd uom="m">1360.51</tvd>
+        <incl uom="dega">57.891</incl>
+        <azi uom="dega">154.083</azi>
+        <dispNs uom="m">-393.32</dispNs>
+        <dispEw uom="m">248.25</dispEw>
+        <dls uom="dega/30m">1.235</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0052">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">1560.00</md>
+        <tvd uom="m">1376.29</tvd>
+        <incl uom="dega">58.635</incl>
+        <azi uom="dega">154.484</azi>
+        <dispNs uom="m">-416.31</dispNs>
+        <dispEw uom="m">259.32</dispEw>
+        <dls uom="dega/30m">0.818</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0053">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">1590.00</md>
+        <tvd uom="m">1391.84</tvd>
+        <incl uom="dega">58.900</incl>
+        <azi uom="dega">154.886</azi>
+        <dispNs uom="m">-439.49</dispNs>
+        <dispEw uom="m">270.29</dispEw>
+        <dls uom="dega/30m">0.434</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0054">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">1620.00</md>
+        <tvd uom="m">1407.24</tvd>
+        <incl uom="dega">59.353</incl>
+        <azi uom="dega">155.452</azi>
+        <dispNs uom="m">-462.86</dispNs>
+        <dispEw uom="m">281.10</dispEw>
+        <dls uom="dega/30m">0.665</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0055">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">1650.00</md>
+        <tvd uom="m">1422.51</tvd>
+        <incl uom="dega">59.444</incl>
+        <azi uom="dega">155.836</azi>
+        <dispNs uom="m">-486.39</dispNs>
+        <dispEw uom="m">291.75</dispEw>
+        <dls uom="dega/30m">0.343</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0056">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">1680.00</md>
+        <tvd uom="m">1437.72</tvd>
+        <incl uom="dega">59.621</incl>
+        <azi uom="dega">156.301</azi>
+        <dispNs uom="m">-510.02</dispNs>
+        <dispEw uom="m">302.24</dispEw>
+        <dls uom="dega/30m">0.438</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0057">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">1710.00</md>
+        <tvd uom="m">1452.85</tvd>
+        <incl uom="dega">59.819</incl>
+        <azi uom="dega">156.265</azi>
+        <dispNs uom="m">-533.74</dispNs>
+        <dispEw uom="m">312.66</dispEw>
+        <dls uom="dega/30m">0.200</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0058">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">1740.00</md>
+        <tvd uom="m">1467.86</tvd>
+        <incl uom="dega">60.110</incl>
+        <azi uom="dega">156.261</azi>
+        <dispNs uom="m">-557.51</dispNs>
+        <dispEw uom="m">323.11</dispEw>
+        <dls uom="dega/30m">0.291</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0059">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">1770.00</md>
+        <tvd uom="m">1482.88</tvd>
+        <incl uom="dega">59.817</incl>
+        <azi uom="dega">156.437</azi>
+        <dispNs uom="m">-581.30</dispNs>
+        <dispEw uom="m">333.53</dispEw>
+        <dls uom="dega/30m">0.331</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0060">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">1800.00</md>
+        <tvd uom="m">1497.93</tvd>
+        <incl uom="dega">59.947</incl>
+        <azi uom="dega">156.989</azi>
+        <dispNs uom="m">-605.14</dispNs>
+        <dispEw uom="m">343.79</dispEw>
+        <dls uom="dega/30m">0.495</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0061">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">1830.00</md>
+        <tvd uom="m">1513.06</tvd>
+        <incl uom="dega">59.490</incl>
+        <azi uom="dega">157.530</azi>
+        <dispNs uom="m">-629.03</dispNs>
+        <dispEw uom="m">353.81</dispEw>
+        <dls uom="dega/30m">0.654</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0062">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">1860.00</md>
+        <tvd uom="m">1528.29</tvd>
+        <incl uom="dega">59.505</incl>
+        <azi uom="dega">157.364</azi>
+        <dispNs uom="m">-652.90</dispNs>
+        <dispEw uom="m">363.72</dispEw>
+        <dls uom="dega/30m">0.143</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0063">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">1890.00</md>
+        <tvd uom="m">1543.52</tvd>
+        <incl uom="dega">59.454</incl>
+        <azi uom="dega">157.484</azi>
+        <dispNs uom="m">-676.77</dispNs>
+        <dispEw uom="m">373.64</dispEw>
+        <dls uom="dega/30m">0.115</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0064">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">1920.00</md>
+        <tvd uom="m">1558.77</tvd>
+        <incl uom="dega">59.466</incl>
+        <azi uom="dega">157.774</azi>
+        <dispNs uom="m">-700.66</dispNs>
+        <dispEw uom="m">383.48</dispEw>
+        <dls uom="dega/30m">0.250</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0065">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">1950.00</md>
+        <tvd uom="m">1574.00</tvd>
+        <incl uom="dega">59.531</incl>
+        <azi uom="dega">158.218</azi>
+        <dispNs uom="m">-724.63</dispNs>
+        <dispEw uom="m">393.16</dispEw>
+        <dls uom="dega/30m">0.388</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0066">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">1980.00</md>
+        <tvd uom="m">1589.18</tvd>
+        <incl uom="dega">59.673</incl>
+        <azi uom="dega">158.136</azi>
+        <dispNs uom="m">-748.65</dispNs>
+        <dispEw uom="m">402.78</dispEw>
+        <dls uom="dega/30m">0.159</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0067">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">2010.00</md>
+        <tvd uom="m">1604.31</tvd>
+        <incl uom="dega">59.723</incl>
+        <azi uom="dega">158.168</azi>
+        <dispNs uom="m">-772.69</dispNs>
+        <dispEw uom="m">412.42</dispEw>
+        <dls uom="dega/30m">0.058</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0068">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">2040.00</md>
+        <tvd uom="m">1619.40</tvd>
+        <incl uom="dega">59.912</incl>
+        <azi uom="dega">158.736</azi>
+        <dispNs uom="m">-796.81</dispNs>
+        <dispEw uom="m">421.94</dispEw>
+        <dls uom="dega/30m">0.527</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0069">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">2070.00</md>
+        <tvd uom="m">1634.36</tvd>
+        <incl uom="dega">60.244</incl>
+        <azi uom="dega">158.756</azi>
+        <dispNs uom="m">-821.04</dispNs>
+        <dispEw uom="m">431.37</dispEw>
+        <dls uom="dega/30m">0.332</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0070">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">2100.00</md>
+        <tvd uom="m">1649.25</tvd>
+        <incl uom="dega">60.225</incl>
+        <azi uom="dega">159.222</azi>
+        <dispNs uom="m">-845.35</dispNs>
+        <dispEw uom="m">440.71</dispEw>
+        <dls uom="dega/30m">0.405</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0071">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">2130.00</md>
+        <tvd uom="m">1664.18</tvd>
+        <incl uom="dega">60.114</incl>
+        <azi uom="dega">159.073</azi>
+        <dispNs uom="m">-869.67</dispNs>
+        <dispEw uom="m">449.97</dispEw>
+        <dls uom="dega/30m">0.170</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0072">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">2160.00</md>
+        <tvd uom="m">1679.14</tvd>
+        <incl uom="dega">60.066</incl>
+        <azi uom="dega">158.910</azi>
+        <dispNs uom="m">-893.95</dispNs>
+        <dispEw uom="m">459.29</dispEw>
+        <dls uom="dega/30m">0.149</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0073">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">2190.00</md>
+        <tvd uom="m">1694.13</tvd>
+        <incl uom="dega">59.964</incl>
+        <azi uom="dega">159.063</azi>
+        <dispNs uom="m">-918.20</dispNs>
+        <dispEw uom="m">468.61</dispEw>
+        <dls uom="dega/30m">0.167</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0074">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">2220.00</md>
+        <tvd uom="m">1709.14</tvd>
+        <incl uom="dega">59.985</incl>
+        <azi uom="dega">160.007</azi>
+        <dispNs uom="m">-942.54</dispNs>
+        <dispEw uom="m">477.69</dispEw>
+        <dls uom="dega/30m">0.818</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0075">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">2250.00</md>
+        <tvd uom="m">1724.19</tvd>
+        <incl uom="dega">59.815</incl>
+        <azi uom="dega">160.215</azi>
+        <dispNs uom="m">-966.95</dispNs>
+        <dispEw uom="m">486.52</dispEw>
+        <dls uom="dega/30m">0.247</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0076">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">2280.00</md>
+        <tvd uom="m">1739.27</tvd>
+        <incl uom="dega">59.816</incl>
+        <azi uom="dega">159.928</azi>
+        <dispNs uom="m">-991.33</dispNs>
+        <dispEw uom="m">495.36</dispEw>
+        <dls uom="dega/30m">0.248</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0077">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">2310.00</md>
+        <tvd uom="m">1754.38</tvd>
+        <incl uom="dega">59.701</incl>
+        <azi uom="dega">160.066</azi>
+        <dispNs uom="m">-1015.68</dispNs>
+        <dispEw uom="m">504.23</dispEw>
+        <dls uom="dega/30m">0.166</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0078">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">2340.00</md>
+        <tvd uom="m">1769.47</tvd>
+        <incl uom="dega">59.878</incl>
+        <azi uom="dega">160.717</azi>
+        <dispNs uom="m">-1040.10</dispNs>
+        <dispEw uom="m">512.93</dispEw>
+        <dls uom="dega/30m">0.589</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0079">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">2370.00</md>
+        <tvd uom="m">1784.48</tvd>
+        <incl uom="dega">60.107</incl>
+        <azi uom="dega">160.264</azi>
+        <dispNs uom="m">-1064.59</dispNs>
+        <dispEw uom="m">521.60</dispEw>
+        <dls uom="dega/30m">0.454</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0080">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">2400.00</md>
+        <tvd uom="m">1799.41</tvd>
+        <incl uom="dega">60.198</incl>
+        <azi uom="dega">160.506</azi>
+        <dispNs uom="m">-1089.10</dispNs>
+        <dispEw uom="m">530.34</dispEw>
+        <dls uom="dega/30m">0.229</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0081">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">2430.00</md>
+        <tvd uom="m">1814.26</tvd>
+        <incl uom="dega">60.477</incl>
+        <azi uom="dega">161.080</azi>
+        <dispNs uom="m">-1113.72</dispNs>
+        <dispEw uom="m">538.91</dispEw>
+        <dls uom="dega/30m">0.572</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0082">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">2460.00</md>
+        <tvd uom="m">1829.04</tvd>
+        <incl uom="dega">60.475</incl>
+        <azi uom="dega">161.009</azi>
+        <dispNs uom="m">-1138.40</dispNs>
+        <dispEw uom="m">547.39</dispEw>
+        <dls uom="dega/30m">0.061</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0083">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">2490.00</md>
+        <tvd uom="m">1843.80</tvd>
+        <incl uom="dega">60.560</incl>
+        <azi uom="dega">161.296</azi>
+        <dispNs uom="m">-1163.12</dispNs>
+        <dispEw uom="m">555.83</dispEw>
+        <dls uom="dega/30m">0.264</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0084">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">2520.00</md>
+        <tvd uom="m">1858.56</tvd>
+        <incl uom="dega">60.519</incl>
+        <azi uom="dega">161.446</azi>
+        <dispNs uom="m">-1187.87</dispNs>
+        <dispEw uom="m">564.17</dispEw>
+        <dls uom="dega/30m">0.137</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0085">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">2550.00</md>
+        <tvd uom="m">1873.37</tvd>
+        <incl uom="dega">60.311</incl>
+        <azi uom="dega">161.760</azi>
+        <dispNs uom="m">-1212.63</dispNs>
+        <dispEw uom="m">572.41</dispEw>
+        <dls uom="dega/30m">0.344</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0086">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">2580.00</md>
+        <tvd uom="m">1888.22</tvd>
+        <incl uom="dega">60.367</incl>
+        <azi uom="dega">162.217</azi>
+        <dispNs uom="m">-1237.42</dispNs>
+        <dispEw uom="m">580.47</dispEw>
+        <dls uom="dega/30m">0.401</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0087">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">2610.00</md>
+        <tvd uom="m">1903.11</tvd>
+        <incl uom="dega">60.113</incl>
+        <azi uom="dega">162.077</azi>
+        <dispNs uom="m">-1262.21</dispNs>
+        <dispEw uom="m">588.45</dispEw>
+        <dls uom="dega/30m">0.282</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0088">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">2640.00</md>
+        <tvd uom="m">1918.06</tvd>
+        <incl uom="dega">60.081</incl>
+        <azi uom="dega">162.404</azi>
+        <dispNs uom="m">-1286.97</dispNs>
+        <dispEw uom="m">596.38</dispEw>
+        <dls uom="dega/30m">0.286</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0089">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">2670.00</md>
+        <tvd uom="m">1933.02</tvd>
+        <incl uom="dega">60.127</incl>
+        <azi uom="dega">161.920</azi>
+        <dispNs uom="m">-1311.73</dispNs>
+        <dispEw uom="m">604.35</dispEw>
+        <dls uom="dega/30m">0.422</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0090">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">2700.00</md>
+        <tvd uom="m">1947.94</tvd>
+        <incl uom="dega">60.201</incl>
+        <azi uom="dega">162.609</azi>
+        <dispNs uom="m">-1336.52</dispNs>
+        <dispEw uom="m">612.28</dispEw>
+        <dls uom="dega/30m">0.603</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0091">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">2730.00</md>
+        <tvd uom="m">1962.81</tvd>
+        <incl uom="dega">60.382</incl>
+        <azi uom="dega">162.600</azi>
+        <dispNs uom="m">-1361.38</dispNs>
+        <dispEw uom="m">620.07</dispEw>
+        <dls uom="dega/30m">0.181</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0092">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">2760.00</md>
+        <tvd uom="m">1977.61</tvd>
+        <incl uom="dega">60.488</incl>
+        <azi uom="dega">162.695</azi>
+        <dispNs uom="m">-1386.29</dispNs>
+        <dispEw uom="m">627.85</dispEw>
+        <dls uom="dega/30m">0.135</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0093">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">2790.00</md>
+        <tvd uom="m">1992.41</tvd>
+        <incl uom="dega">60.383</incl>
+        <azi uom="dega">162.933</azi>
+        <dispNs uom="m">-1411.22</dispNs>
+        <dispEw uom="m">635.56</dispEw>
+        <dls uom="dega/30m">0.232</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0094">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">2820.00</md>
+        <tvd uom="m">2007.27</tvd>
+        <incl uom="dega">60.234</incl>
+        <azi uom="dega">163.221</azi>
+        <dispNs uom="m">-1436.15</dispNs>
+        <dispEw uom="m">643.15</dispEw>
+        <dls uom="dega/30m">0.291</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0095">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">2850.00</md>
+        <tvd uom="m">2022.28</tvd>
+        <incl uom="dega">59.738</incl>
+        <azi uom="dega">163.685</azi>
+        <dispNs uom="m">-1461.05</dispNs>
+        <dispEw uom="m">650.55</dispEw>
+        <dls uom="dega/30m">0.638</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0096">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">2880.00</md>
+        <tvd uom="m">2037.48</tvd>
+        <incl uom="dega">59.364</incl>
+        <azi uom="dega">163.277</azi>
+        <dispNs uom="m">-1485.85</dispNs>
+        <dispEw uom="m">657.90</dispEw>
+        <dls uom="dega/30m">0.514</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0097">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">2910.00</md>
+        <tvd uom="m">2052.88</tvd>
+        <incl uom="dega">58.887</incl>
+        <azi uom="dega">163.769</azi>
+        <dispNs uom="m">-1510.54</dispNs>
+        <dispEw uom="m">665.20</dispEw>
+        <dls uom="dega/30m">0.637</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0098">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">2940.00</md>
+        <tvd uom="m">2068.50</tvd>
+        <incl uom="dega">58.356</incl>
+        <azi uom="dega">163.792</azi>
+        <dispNs uom="m">-1535.13</dispNs>
+        <dispEw uom="m">672.36</dispEw>
+        <dls uom="dega/30m">0.530</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0099">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">2970.00</md>
+        <tvd uom="m">2084.34</tvd>
+        <incl uom="dega">57.890</incl>
+        <azi uom="dega">163.983</azi>
+        <dispNs uom="m">-1559.61</dispNs>
+        <dispEw uom="m">679.43</dispEw>
+        <dls uom="dega/30m">0.494</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0100">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">3000.00</md>
+        <tvd uom="m">2100.47</tvd>
+        <incl uom="dega">57.046</incl>
+        <azi uom="dega">164.468</azi>
+        <dispNs uom="m">-1583.95</dispNs>
+        <dispEw uom="m">686.30</dispEw>
+        <dls uom="dega/30m">0.938</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0101">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">3030.00</md>
+        <tvd uom="m">2116.94</tvd>
+        <incl uom="dega">56.380</incl>
+        <azi uom="dega">164.504</azi>
+        <dispNs uom="m">-1608.11</dispNs>
+        <dispEw uom="m">693.01</dispEw>
+        <dls uom="dega/30m">0.666</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0102">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">3060.00</md>
+        <tvd uom="m">2133.67</tvd>
+        <incl uom="dega">55.823</incl>
+        <azi uom="dega">164.856</azi>
+        <dispNs uom="m">-1632.13</dispNs>
+        <dispEw uom="m">699.59</dispEw>
+        <dls uom="dega/30m">0.629</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0103">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">3090.00</md>
+        <tvd uom="m">2150.73</tvd>
+        <incl uom="dega">54.848</incl>
+        <azi uom="dega">164.635</azi>
+        <dispNs uom="m">-1655.93</dispNs>
+        <dispEw uom="m">706.08</dispEw>
+        <dls uom="dega/30m">0.992</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0104">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">3120.00</md>
+        <tvd uom="m">2168.14</tvd>
+        <incl uom="dega">54.197</incl>
+        <azi uom="dega">164.652</azi>
+        <dispNs uom="m">-1679.49</dispNs>
+        <dispEw uom="m">712.55</dispEw>
+        <dls uom="dega/30m">0.651</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0105">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">3150.00</md>
+        <tvd uom="m">2185.90</tvd>
+        <incl uom="dega">53.221</incl>
+        <azi uom="dega">164.922</azi>
+        <dispNs uom="m">-1702.82</dispNs>
+        <dispEw uom="m">718.90</dispEw>
+        <dls uom="dega/30m">1.001</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0106">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">3180.00</md>
+        <tvd uom="m">2204.00</tvd>
+        <incl uom="dega">52.550</incl>
+        <azi uom="dega">165.191</azi>
+        <dispNs uom="m">-1725.94</dispNs>
+        <dispEw uom="m">725.06</dispEw>
+        <dls uom="dega/30m">0.704</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0107">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">3210.00</md>
+        <tvd uom="m">2222.41</tvd>
+        <incl uom="dega">51.731</incl>
+        <azi uom="dega">165.327</azi>
+        <dispNs uom="m">-1748.84</dispNs>
+        <dispEw uom="m">731.09</dispEw>
+        <dls uom="dega/30m">0.825</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0108">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">3240.00</md>
+        <tvd uom="m">2241.12</tvd>
+        <incl uom="dega">51.117</incl>
+        <azi uom="dega">165.164</azi>
+        <dispNs uom="m">-1771.52</dispNs>
+        <dispEw uom="m">737.06</dispEw>
+        <dls uom="dega/30m">0.627</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0109">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">3270.00</md>
+        <tvd uom="m">2260.05</tvd>
+        <incl uom="dega">50.625</incl>
+        <azi uom="dega">165.610</azi>
+        <dispNs uom="m">-1794.04</dispNs>
+        <dispEw uom="m">742.94</dispEw>
+        <dls uom="dega/30m">0.602</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0110">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">3300.00</md>
+        <tvd uom="m">2279.26</tvd>
+        <incl uom="dega">49.747</incl>
+        <azi uom="dega">165.796</azi>
+        <dispNs uom="m">-1816.37</dispNs>
+        <dispEw uom="m">748.63</dispEw>
+        <dls uom="dega/30m">0.889</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0111">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">3330.00</md>
+        <tvd uom="m">2298.69</tvd>
+        <incl uom="dega">49.515</incl>
+        <azi uom="dega">166.521</azi>
+        <dispNs uom="m">-1838.56</dispNs>
+        <dispEw uom="m">754.10</dispEw>
+        <dls uom="dega/30m">0.599</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0112">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">3360.00</md>
+        <tvd uom="m">2318.26</tvd>
+        <incl uom="dega">49.088</incl>
+        <azi uom="dega">166.513</azi>
+        <dispNs uom="m">-1860.68</dispNs>
+        <dispEw uom="m">759.40</dispEw>
+        <dls uom="dega/30m">0.427</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0113">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">3390.00</md>
+        <tvd uom="m">2337.98</tvd>
+        <incl uom="dega">48.685</incl>
+        <azi uom="dega">165.982</azi>
+        <dispNs uom="m">-1882.63</dispNs>
+        <dispEw uom="m">764.77</dispEw>
+        <dls uom="dega/30m">0.567</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0114">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">3420.00</md>
+        <tvd uom="m">2357.85</tvd>
+        <incl uom="dega">48.393</incl>
+        <azi uom="dega">166.276</azi>
+        <dispNs uom="m">-1904.46</dispNs>
+        <dispEw uom="m">770.16</dispEw>
+        <dls uom="dega/30m">0.366</dls>
+      </trajectoryStation>
+      <trajectoryStation uid="sta-0115">
+        <typeTrajStation>MWD</typeTrajStation>
+        <md uom="m">3450.00</md>
+        <tvd uom="m">2377.74</tvd>
+        <incl uom="dega">48.509</incl>
+        <azi uom="dega">166.134</azi>
+        <dispNs uom="m">-1926.27</dispNs>
+        <dispEw uom="m">775.51</dispEw>
+        <dls uom="dega/30m">0.157</dls>
+      </trajectoryStation>
+  </trajectory>
+</trajectorys>
