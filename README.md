@@ -7,8 +7,8 @@ Companion repository for the Medium series on finding, parsing, validating, and 
 ## Quick Start
 
 ```bash
-git clone https://github.com/Chandki/open-source-drilling-data.git
-cd open-source-drilling-data
+git clone https://github.com/Chandki/open-source-drilling-data-Post1.git
+cd open-source-drilling-data-Post1
 pip install -r requirements.txt
 python src/generate_post1_assets.py
 ```
@@ -19,7 +19,6 @@ The script validates the bundled synthetic Volve-schema files and regenerates al
 
 ```text
 .
-├── .gitignore
 ├── README.md
 ├── requirements.txt
 ├── data/
