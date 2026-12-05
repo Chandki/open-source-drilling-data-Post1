@@ -12,7 +12,7 @@ In this first post of the series, we will:
 1. Map the four major open drilling data repositories (with direct links) and show **working Python commands to connect and download** from each.
 2. Clarify **how the four core drilling data types are indexed** (station, time, depth, and daily event) and inspect a real **Daily Drilling Report (DDR)** structure.
 3. Parse LAS 2.0 and WITSML v1.4.1.1 files into `pandas` (plus when to graduate to `lasio`, `dlisio`, and `welleng`).
-4. Walk through a **4-track quad-combo LWD log (`GR`, `RT`, `RHOB`, `TNPH`, `PEF`, `DRHO`)** and **1D, 2D, and 3D wellbore trajectory plots** using clean, Medium-friendly core Python snippets.
+4. Visualize a **4-track quad-combo LWD log (`GR`, `RT`, `RHOB`, `TNPH`, `PEF`, `DRHO`)** and **1D, 2D, and 3D wellbore trajectory plots** right inside Jupyter using one-line helpers backed by our companion repository.
 
 The architecture below summarizes how all four open repositories feed into four parallel Python DataFrame pipelines:
 
@@ -26,9 +26,9 @@ With the end-to-end data flow mapped out, let's look at where each dataset lives
 
 If you are building drilling analytics pipelines, training machine learning models, or learning petrophysics and directional engineering, start with these four public archives:
 
-- **[Equinor Volve Data Portal](https://data.equinor.com)** — Complete decommissioned Norwegian North Sea field (~40,000+ files): time-indexed **EDR** rig telemetry, MWD/LWD `.las`/`.dlis` logs, WITSML `.xml` surveys and daily drilling reports, plus seismic and production data. *Python access:* `azure-storage-blob` (`ContainerClient`) using a free Data Village SAS URL.
-- **[Open Source Drilling Community (OSDC)](https://opensourcedrilling.org)** ([GitHub Organization](https://github.com/Open-Source-Drilling-Community)) — Originated with the SPE Drilling Systems Automation Technical Section (DSATS); hosts MIT-licensed drilling physics models (torsional stick-slip, bit-rock mechanics, fluid rheology), `.NET` microservices, OpenAPI JSON schemas, and validation benchmarks (`1–100 Hz`). *Python/Git access:* `git clone` for physics models and JSON schemas.
-- **[Utah FORGE (OpenEI GDR)](https://gdr.openei.org/submissions/1283)** — US Department of Energy geothermal field laboratory in Milford, Utah drilling deep deviated wells (`58-32`, `16A(78)-32`, `16B(78)-32`) into crystalline granite (`>180–228 °C`): 1 Hz & 10 s Pason EDR `.csv` logs, `.las` mud/geophysical logs, stimulation data, and fiber DAS/DTS. *Python access:* `requests` (OpenEI GDR CKAN API) and anonymous `boto3` S3 (`gdr-data-lake`).
+- **[Equinor Volve Data Portal](https://data.equinor.com)** — Complete decommissioned Norwegian North Sea field (~40,000+ files): time-indexed **EDR** rig telemetry, MWD/LWD `.las`/`.dlis` logs, WITSML `.xml` surveys and daily drilling reports, plus seismic and production data. *Python access:* Direct zero-auth `.las` download via `urllib.request` + `lasio` from open community mirrors (or Azure Storage Explorer / SAS URL for the full 40,000-file archive).
+- **[Open Source Drilling Community (OSDC)](https://opensourcedrilling.org)** ([GitHub Organization](https://github.com/Open-Source-Drilling-Community)) — Originated with the SPE Drilling Systems Automation Technical Section (DSATS); hosts MIT-licensed drilling physics models (torsional stick-slip, bit-rock mechanics, fluid rheology), `.NET` microservices, OpenAPI JSON schemas, and validation benchmarks (`1–100 Hz`). *Python access:* Zero-auth GitHub REST API query into a `pandas` `DataFrame` via `pd.read_json()`.
+- **[Utah FORGE (OpenEI GDR)](https://gdr.openei.org/submissions/1283)** — US Department of Energy geothermal field laboratory in Milford, Utah drilling deep deviated wells (`58-32`, `16A(78)-32`, `16B(78)-32`) into crystalline granite (`>180–228 °C`): 1 Hz & 10 s Pason EDR `.csv` logs, `.las` mud/geophysical logs, stimulation data, and fiber DAS/DTS. *Python access:* Stream Pason EDR `.csv` rig logs straight into `pandas` via `pd.read_csv()` with zero tokens.
 - **[NLOG — Dutch Oil & Gas Portal](https://www.nlog.nl)** — Managed by TNO (Geological Survey of the Netherlands), releasing North Sea and onshore well headers, stratigraphic tops, deviation surveys, wireline `.las`/`.dlis` logs, and end-of-well `.pdf` reports once the 5-year confidentiality period expires. *Python access:* Zero-auth OGC WFS queries straight into `pandas` + direct `.las`/`.pdf` downloads.
 
 > **Bonus Regional Open Archives:** Once you master these four, expand your test suite with **[NOPIMS](https://nopims.industry.gov.au/)** (Australia's massive free offshore well-log and DDR archive), **[Sodir FactPages](https://factpages.sodir.no/)** (Norwegian Continental Shelf well metadata), the **[UK National Data Repository (NDR)](https://ndr.nstauthority.co.uk/)**, and the **[BSEE Data Center](https://www.data.bsee.gov/)** (US Gulf of Mexico). Always check each portal's license before commercial redistribution.
@@ -37,48 +37,64 @@ If you are building drilling analytics pipelines, training machine learning mode
 
 You do not need to click through thousands of web folders manually—each repository exposes programmatic access.
 
-**1. Equinor Volve (Azure Blob Storage + SAS URL):** After registering on Equinor's portal for a free Data Village SAS URL, pass it to `ContainerClient.from_container_url()` to stream individual well logs cleanly:
+**1. Equinor Volve (Direct Well-Log Download + `lasio`):** While the full 40,000-file Volve archive sits in Equinor's Azure Blob Storage (browseable via Azure Storage Explorer with a free portal SAS URL), open community GitHub mirrors let you pull a real Volve well log (`15/9-19`) straight into a `pandas` `DataFrame` with zero tokens:
 
 ```python
-# pip install azure-storage-blob
-from azure.storage.blob import ContainerClient
+# pip install lasio
+import urllib.request
+from pathlib import Path
+import lasio
 
-SAS_URL = "https://<acct>.blob.core.windows.net/<ctr>?<sas-token>"
-container = ContainerClient.from_container_url(SAS_URL)
-
-blob_path = "Well_logs/15_9-F-1B/LWD_log.las"
-with open("volve_lwd.las", "wb") as f:
-    f.write(container.download_blob(blob_path).readall())
-```
-
-**2. OSDC (GitHub Physics Models & Schemas):** Because OSDC publishes C#/.NET Core microservices (`WellBoreArchitecture`, `YPLCalibrationFromRheometer`), OpenAPI JSON schemas, and MATLAB dynamics simulators (`Aarsnes-and-Shor-Torsional-Model`) rather than raw field CSV dumps, clone the repository directly:
-
-```bash
-git clone https://github.com/Open-Source-Drilling-Community/WellBore.git
-```
-
-**3. Utah FORGE (OpenEI GDR REST API + Anonymous AWS S3):** Search submissions via the OpenEI CKAN API or browse and download raw files anonymously from AWS S3 (`gdr-data-lake`) without an AWS account:
-
-```python
-# pip install requests boto3
-import boto3, requests
-from botocore import UNSIGNED
-from botocore.config import Config
-
-resp = requests.get(
-    "https://gdr.openei.org/api/3/action/package_search",
-    params={"q": "Utah FORGE 16A(78)-32 drilling", "rows": 5},
-).json()
-for pkg in resp["result"]["results"]:
-    print(pkg["title"], len(pkg["resources"]), "files")
-
-s3 = boto3.client("s3", config=Config(signature_version=UNSIGNED))
-objs = s3.list_objects_v2(
-    Bucket="gdr-data-lake", Prefix="FORGE/", MaxKeys=10
+url = (
+    "https://raw.githubusercontent.com/andymcdgeo/"
+    "Petrophysics-Python-Series/master/Data/15-9-19_SR_COMP.LAS"
 )
+urllib.request.urlretrieve(url, "volve_15_9_19.las")
+
+# Read with lasio and convert straight to a pandas DataFrame
+las = lasio.read("volve_15_9_19.las")
+df_volve = las.df()
+
+print(df_volve.dropna().head())
 ```
 
-**4. NLOG (Zero-Auth TNO GeoServer WFS to Pandas):** Query Dutch borehole metadata directly into a `DataFrame` in a few lines of standard `pandas`:
+**2. OSDC (Browse Open Drilling Models in a Pandas DataFrame):** Because OSDC publishes open-source drilling physics simulators (stick-slip, BHA mechanics, mud rheology) and JSON schemas across multiple GitHub repositories rather than one single field CSV dump, you can inspect the entire catalog inside Jupyter with a zero-auth `pd.read_json()` call:
+
+```python
+import pandas as pd
+
+osdc_url = (
+    "https://api.github.com/orgs/"
+    "Open-Source-Drilling-Community/repos?per_page=10"
+)
+df_osdc = pd.read_json(osdc_url)
+
+cols = ["name", "language", "description"]
+print(df_osdc[cols].head())
+```
+
+**3. Utah FORGE (Stream Geothermal Rig Telemetry CSV into Pandas):** Stream 10-second Pason surface rig sensor data from deep granite geothermal well `16A(78)-32` directly into a `pandas` `DataFrame`—`skiprows=[1]` skips the text units header row so sensor values stay numeric, and `nrows=10` previews the multi-megabyte log in seconds (remove `nrows=10` to load the full well):
+
+```python
+import pandas as pd
+
+forge_url = (
+    "https://gdr.openei.org/files/1283/"
+    "16A%2878%29-32_time_data_10s_intervals_standard.csv"
+)
+df_forge = pd.read_csv(forge_url, skiprows=[1], nrows=10)
+
+cols = [
+    "Date", "Bit Depth", "Hookload",
+    "Weight on Bit", "Rate of Penetration (Depth/Hour)",
+]
+print(df_forge[cols])
+```
+
+**4. NLOG (Zero-Auth Dutch National Well Headers via WFS to Pandas):**
+- **What this code does:** Sends a public OGC Web Feature Service (`WFS`) query URL to TNO's Dutch GeoServer requesting `outputFormat=csv`, which `pd.read_csv()` loads straight into a `pandas` `DataFrame` with no API tokens or manual portal clicks.
+- **What data you are pulling:** Official national borehole header metadata—including `BOREHOLE_NAME`, `UWI` (Unique Well Identifier), `START_DATE_DRILLING`, coordinates, borehole type, and `BOREHOLE_RESULT_CODE` (dry, oil, gas, or geothermal status).
+- **Why it matters & where it is used:** Offset-well screening is Step 1 of well planning, pore-pressure modeling, and basin ML workflows—engineers filter this master table to locate nearby offset wells, compare historical drilling outcomes, and collect `UWI` IDs to pull matching `.las` logs and `.pdf` daily drilling reports.
 
 ```python
 import pandas as pd
@@ -90,7 +106,12 @@ wfs_csv = (
     "&maxFeatures=10&outputFormat=csv"
 )
 nlog_wells = pd.read_csv(wfs_csv)
-print(nlog_wells.head())
+
+cols = [
+    "BOREHOLE_NAME", "UWI",
+    "START_DATE_DRILLING", "BOREHOLE_RESULT_CODE",
+]
+print(nlog_wells[cols].head())
 ```
 
 Now that you can connect to all four portals, let's look at what the data inside each repository actually looks like in practice.
@@ -156,13 +177,31 @@ Once you understand those four indexing axes, loading the numerical depth and su
 
 ## 3. Parsing LAS 2.0 and WITSML v1.4.1.1 into Pandas
 
-Before pulling in specialized packages, writing a compact standard-library parser shows exactly how CWLS LAS 2.0 headers and WITSML XML namespaces work under the hood. The concise snippet below loads both sample files into clean `DataFrame` objects and handles the Volve `-999.25` null sentinel and radians-to-degrees conversion:
+Before pulling in specialized packages, writing two short standard-library functions shows how CWLS LAS 2.0 logs and WITSML XML surveys work under the hood:
+
+- **`parse_las(path)`** reads a plain-text `.las` file line by line: it captures the missing-value code (`-999.25`) from the `~W` (Well) header, extracts curve names (`DEPT`, `GR`, `RT`, `RHOB`, `TNPH`, `PEF`, `DRHO`) from `~C` (Curve), loads depth rows from `~A` (ASCII data), and turns `-999.25` into clean `NaN` cells inside a `pandas` `DataFrame`.
+- **`parse_witsml(path)`** parses a WITSML `.xml` survey tree, handles XML namespaces automatically, loops through every `<trajectoryStation>`, converts `incl` and `azi` from radians to degrees whenever `uom="rad"`, and returns a depth-sorted `DataFrame`.
+- **Instant output in Jupyter:** The helper `get_sample()` reads the sample files from `data/` (or downloads them automatically if you run this cell standalone) and prints both tables right below the cell.
 
 ```python
+import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 import numpy as np
 import pandas as pd
+
+BASE = (
+    "https://raw.githubusercontent.com/Chandki/"
+    "open-source-drilling-data-Post1/main/data"
+)
+
+def get_sample(name: str) -> Path:
+    local = Path("data") / name
+    if local.exists():
+        return local
+    if not Path(name).exists():
+        urllib.request.urlretrieve(f"{BASE}/{name}", name)
+    return Path(name)
 
 def parse_las(path: Path) -> pd.DataFrame:
     sec, null_val, curves, rows = None, -999.25, [], []
@@ -200,11 +239,18 @@ def parse_witsml(path: Path) -> pd.DataFrame:
             "DISP_NS": val("dispNs"), "DISP_EW": val("dispEw"),
         })
     return pd.DataFrame(rows).sort_values("MD").reset_index(drop=True)
+
+logs = parse_las(get_sample("15_9-F-1B_LWD.las"))
+traj = parse_witsml(get_sample("15_9-F-1B_trajectory.xml"))
+
+print(logs.iloc[3:9].to_string(index=False))
+print()
+print(traj.head(5).to_string(index=False))
 ```
 
-> **Production Features in the Repo Script:** For readability, this snippet omits `WRAP=YES` line unwrapping, vendor mnemonic normalization (`RDEP -> RT`, `RHOZ -> RHOB`, `NPHI -> TNPH`, `PEFZ -> PEF`, `HDRA -> DRHO`), and the `_fill_minimum_curvature()` fallback when a WITSML survey lacks pre-computed `TVD`/`dispNs`/`dispEw`. See [`src/generate_post1_assets.py`](https://github.com/Chandki/open-source-drilling-data-Post1/blob/main/src/generate_post1_assets.py) in the companion repo for the full production parser.
+> **Production Features in the Repo Script:** For readability, this cell omits `WRAP=YES` line unwrapping, vendor mnemonic normalization (`RDEP -> RT`, `RHOZ -> RHOB`, `NPHI -> TNPH`, `PEFZ -> PEF`, `HDRA -> DRHO`), and the `_fill_minimum_curvature()` fallback when a WITSML survey lacks pre-computed `TVD`/`dispNs`/`dispEw`. See [`src/generate_post1_assets.py`](https://github.com/Chandki/open-source-drilling-data-Post1/blob/main/src/generate_post1_assets.py) in the companion repo for the full production parser.
 
-Calling both functions on `data/15_9-F-1B_LWD.las` and `data/15_9-F-1B_trajectory.xml` produces ready-to-plot `DataFrame` tables—notice how the `-999.25` sentinel gap at the top of `GR` becomes clean `NaN` cells:
+Running that cell produces these ready-to-plot `DataFrame` tables—notice how the `-999.25` sentinel gap at the top of `GR` becomes clean `NaN` cells:
 
 ```text
   DEPT     GR    RT  RHOB  TNPH   PEF   DRHO
@@ -241,7 +287,38 @@ With clean `logs` and `traj` DataFrames verified in memory, we are ready to visu
 
 Dry mineral grains (quartz, calcite, clay) are electrical insulators, so rock conducts electricity almost exclusively through salty connate formation water inside its pores (`RT ~ 0.5–3 ohm.m` in shales and brine sands). When non-conductive **oil or gas** displaces brine in the pore space, `RT` jumps by one to two orders of magnitude (`40–162+ ohm.m`), governed by **Archie's equation** (`Sw^n = (a * Rw) / (phi^m * Rt)`). On real Equinor Volve LAS files, `RT` is commonly aliased as `RDEP`, `RD`, `AT90`, or `A40H`.
 
-Plotting all seven LWD curves across four aligned tracks reveals the entire stratigraphic and fluid story of `15/9-F-SYN1` at a glance:
+Rather than pasting 160+ lines of Matplotlib spine offsets, crossover fills, and callout badges into this post, keep your notebook clean by calling `fig2()` directly from [`src/generate_post1_assets.py`](https://github.com/Chandki/open-source-drilling-data-Post1/blob/main/src/generate_post1_assets.py) and rendering the saved 300-DPI figure inline with `IPython.display`:
+
+```python
+import sys, urllib.request
+from pathlib import Path
+from IPython.display import Image, display
+
+REPO = (
+    "https://raw.githubusercontent.com/Chandki/"
+    "open-source-drilling-data-Post1/main"
+)
+if Path("src/generate_post1_assets.py").exists():
+    sys.path.insert(0, "src")
+    las_file = Path("data/15_9-F-1B_LWD.las")
+else:
+    for fn, sub in [
+        ("generate_post1_assets.py", "src"),
+        ("15_9-F-1B_LWD.las", "data"),
+    ]:
+        if not Path(fn).exists():
+            urllib.request.urlretrieve(f"{REPO}/{sub}/{fn}", fn)
+    las_file = Path("15_9-F-1B_LWD.las")
+
+import generate_post1_assets as gpa
+
+# Swap in your own .las file path: e.g. las_file = Path("my_well_lwd.las")
+gpa.DIAG = Path("diagrams") if Path("diagrams").exists() else Path(".")
+gpa.fig2(gpa.parse_las(las_file))
+display(Image(str(gpa.DIAG / "fig2_lwd_log_display.png"), width=900))
+```
+
+> **How to pass your own `.las` file:** Change `las_file = Path("15_9-F-1B_LWD.las")` to your local filename (for example `Path("my_well_lwd.las")` or `Path("folder/well_log.las")`). The full styling implementation (`outward=38` top axes, log grids, `RT` pay fills, and badge callouts) lives in `fig2()` inside [`src/generate_post1_assets.py`](https://github.com/Chandki/open-source-drilling-data-Post1/blob/main/src/generate_post1_assets.py).
 
 ![LWD 4-Track Quad-Combo Display](../diagrams/fig2_lwd_log_display.png)
 
@@ -251,59 +328,47 @@ Plotting all seven LWD curves across four aligned tracks reveals the entire stra
 - **Borehole Washout QC via `DRHO` (`2,922 m`):** The density correction curve (`DRHO`, dotted `±0.10 g/cc` thresholds in Track 4) tracks pad-contact compensation; spiking to **`+0.16 g/cc`** at **`2,922 m` (`Washout QC Flag`)** warns that the local `RHOB` drop in the Heather shale is a rugose borehole washout artifact rather than real porosity, whereas flat `DRHO` (`~+0.02 g/cc`) across the `3,395 m` coal confirms genuine low rock density.
 - **Caprock-to-Reservoir Transition (`2,985 m` → `3,065 m`):** Gamma Ray jumps sharply (`~140–177 GAPI`) across the organic-rich **`Draupne Hot Shale` (`2,985 m`)** top seal before dropping abruptly (`~26 GAPI`) as Deep Resistivity (`RT`) surges from `< 10` to `40–162 ohm.m` entering the **`Top Hugin Reservoir` (`3,065 m`)**—holding high hydrocarbon resistivity until the `3,260 m` Oil-Water Contact (`OWC`).
 
-The concise Python function below reproduces the core 4-track layout and Limestone-scale crossover logic in under 40 lines:
-
-```python
-import matplotlib.pyplot as plt
-
-def plot_lwd_core(las_path: Path) -> plt.Figure:
-    las = parse_las(las_path)
-    d, gr, rt = las["DEPT"], las["GR"], las["RT"]
-    rhob, tnph, pef, drho = las["RHOB"], las["TNPH"], las["PEF"], las["DRHO"]
-    fig, axs = plt.subplots(1, 4, figsize=(12, 10), sharey=True)
-    axs[0].plot(gr, d, color="#2e7d32")
-    axs[0].set(xlim=(0, 200), xlabel="GR (GAPI)")
-    axs[1].plot(rt, d, color="#c62828")
-    axs[1].set(xscale="log", xlim=(0.2, 2000), xlabel="RT (ohm.m)")
-    axs[2].plot(rhob, d, color="#b91c1c")
-    axs[2].set(xlim=(1.95, 2.95), xlabel="RHOB (g/cc)")
-    ax3n = axs[2].twiny()
-    ax3n.plot(tnph, d, color="#0369a1", ls="--")
-    ax3n.set(xlim=(0.45, -0.15), xlabel="TNPH (v/v)")
-    tnph_eq = 1.95 + (0.45 - tnph) / 0.60 * (2.95 - 1.95)
-    ok = rhob.notna() & tnph.notna()
-    axs[2].fill_betweenx(
-        d, rhob, tnph_eq, where=ok & (rhob < tnph_eq), color="#fde047",
-        alpha=0.55,
-    )
-    axs[2].fill_betweenx(
-        d, rhob, tnph_eq, where=ok & (rhob >= tnph_eq), color="#bbf7d0",
-        alpha=0.55,
-    )
-    axs[3].plot(pef, d, color="#6d28d9")
-    axs[3].set(xlim=(0, 10), xlabel="PEF (b/e)")
-    ax4d = axs[3].twiny()
-    ax4d.plot(drho, d, color="#0f766e", ls="--")
-    ax4d.set(xlim=(-0.25, 0.25), xlabel="DRHO (g/cc)")
-    tops = [(2922, "Washout"), (2985, "Draupne"), (3065, "Top Hugin")]
-    for md, lbl in tops:
-        for ax in axs:
-            ax.axhline(md, ls="--", lw=0.9, color="#475569")
-        axs[0].text(5, md - 4, lbl, fontsize=8, fontweight="bold")
-    axs[0].set(ylim=(d.max(), d.min()), ylabel="Measured Depth (m)")
-    fig.tight_layout()
-    return fig
-```
-
-> **Styling Details:** To keep this snippet focused on the core data mapping, stacked top axis spines (`outward=38`), minor log grids, amber `RT` pay fills, and formatted badge callouts are omitted here—see `fig2()` inside [`src/generate_post1_assets.py`](https://github.com/Chandki/open-source-drilling-data-Post1/blob/main/src/generate_post1_assets.py) for the full 300-DPI publication script.
-
 Now that we know *where* the reservoir sits along Measured Depth (`3,065–3,260 m` MD), we need the directional survey to place that target in 3D subsurface space.
 
 ---
 
 ## 5. Directional Trajectory: 1D Survey Curves + 2D & 3D Wellpath
 
-From `data/15_9-F-1B_trajectory.xml` (`116` stations from `0.0` to `3,450.0 m` MD), we first inspect **Inclination** and **Azimuth** against Measured Depth:
+From `data/15_9-F-1B_trajectory.xml` (`116` stations from `0.0` to `3,450.0 m` MD), run this compact Jupyter cell to render **both the 1D survey profile and the combined 3D/2D wellbore projections** shown immediately below:
+
+```python
+import sys, urllib.request
+from pathlib import Path
+from IPython.display import Image, display
+
+REPO = (
+    "https://raw.githubusercontent.com/Chandki/"
+    "open-source-drilling-data-Post1/main"
+)
+if Path("src/generate_post1_assets.py").exists():
+    sys.path.insert(0, "src")
+    xml_file = Path("data/15_9-F-1B_trajectory.xml")
+else:
+    for fn, sub in [
+        ("generate_post1_assets.py", "src"),
+        ("15_9-F-1B_trajectory.xml", "data"),
+    ]:
+        if not Path(fn).exists():
+            urllib.request.urlretrieve(f"{REPO}/{sub}/{fn}", fn)
+    xml_file = Path("15_9-F-1B_trajectory.xml")
+
+import generate_post1_assets as gpa
+
+# Swap in your own WITSML survey path: e.g. Path("my_survey.xml")
+gpa.DIAG = Path("diagrams") if Path("diagrams").exists() else Path(".")
+traj_df = gpa.parse_witsml(xml_file)
+gpa.fig3(traj_df)
+gpa.fig4_well_trajectory_3d_2d(traj_df)
+display(Image(str(gpa.DIAG / "fig3_trajectory_preview.png"), width=850))
+display(Image(str(gpa.DIAG / "fig4_well_trajectory_3d_2d.png"), width=950))
+```
+
+> **How to pass your own `.xml` survey & view full plotting code:** Replace `xml_file = Path("15_9-F-1B_trajectory.xml")` with any local WITSML survey path (such as `Path("surveys/my_well.xml")`). To inspect the underlying Matplotlib `Line3DCollection` and `GridSpec` code, see `fig3()` and `fig4_well_trajectory_3d_2d()` inside [`src/generate_post1_assets.py`](https://github.com/Chandki/open-source-drilling-data-Post1/blob/main/src/generate_post1_assets.py).
 
 ![Directional Trajectory Preview](../diagrams/fig3_trajectory_preview.png)
 
@@ -314,35 +379,6 @@ Reading the pre-computed `(TVD, DISP_NS, DISP_EW)` coordinates from WITSML (or c
 ![3D Wellpath, 2D Vertical Section and Plan View](../diagrams/fig4_well_trajectory_3d_2d.png)
 
 Viewing all three projections together shows how the borehole steps out **`776 m` East and `1,926 m` South** (`~2,076 m` total horizontal departure at `2,378 m` TVD), piercing the Draupne seal and landing cleanly through the Hugin oil and water legs.
-
-The core plotting logic below renders the color-mapped 3D trajectory alongside the 2D vertical section in 20 lines:
-
-```python
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d.art3d import Line3DCollection
-
-def plot_trajectory_core(xml_path: Path) -> plt.Figure:
-    t = parse_witsml(xml_path)
-    md, tvd = t["MD"].to_numpy(), t["TVD"].to_numpy()
-    ns, ew = t["DISP_NS"].to_numpy(), t["DISP_EW"].to_numpy()
-    fig = plt.figure(figsize=(12, 6))
-    ax3 = fig.add_subplot(1, 2, 1, projection="3d")
-    pts = np.column_stack([ew, ns, tvd]).reshape(-1, 1, 3)
-    segs = np.concatenate([pts[:-1], pts[1:]], axis=1)
-    lc = Line3DCollection(segs, cmap="viridis", lw=3)
-    lc.set_array(0.5 * (md[:-1] + md[1:]))
-    ax3.add_collection3d(lc)
-    ax3.set(xlim=(-150, 900), ylim=(-2050, 150), zlim=(2600, 0))
-    ax3.set(xlabel="EW (m)", ylabel="NS (m)", zlabel="TVD (m)")
-    ax2 = fig.add_subplot(1, 2, 2)
-    ax2.plot(np.hypot(ns, ew), tvd, color="#1f4e79", lw=2.2)
-    ax2.set(ylim=(2600, 0), xlabel="Step-Out (m)", ylabel="TVD (m)")
-    ax2.grid(True, alpha=0.3)
-    fig.tight_layout()
-    return fig
-```
-
-> **Full Styling & 2D Plan View:** For the 2-panel `INCL`/`AZI` phase-shaded preview (`fig3()`), the 2D Plan View map, and target formation band shading (`fig4_well_trajectory_3d_2d()`), inspect [`src/generate_post1_assets.py`](https://github.com/Chandki/open-source-drilling-data-Post1/blob/main/src/generate_post1_assets.py) in the repository.
 
 With all four data types parsed, verified, and visualized, you now have a complete starter template you can point at any Volve or NLOG well.
 
